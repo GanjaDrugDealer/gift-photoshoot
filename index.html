@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Подарочный сертификат — Деловая фотосессия</title>
+  <meta name="description" content="Интерактивный подарочный сертификат на деловую фотосессию. Крутани колесо удачи и узнай своего фотографа." />
+  <meta name="theme-color" content="#121213" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon (gold studio aperture) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121213'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23d4b57c' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f2dfb1' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d4b57c'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Telegram Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gift.rkn-zalupa.ru/" />
+  <meta property="og:title" content="Подарочный сертификат — Деловая фотосессия" />
+  <meta property="og:description" content="Крутани колесо удачи и узнай, кто снимет твои лучшие деловые кадры." />
+  <meta property="og:image" content="https://gift.rkn-zalupa.ru/assets/og_preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Подарочный сертификат — Деловая фотосессия" />
+  <meta name="twitter:description" content="Крутани колесо удачи и узнай, кто снимет твои лучшие деловые кадры." />
+  <meta name="twitter:image" content="https://gift.rkn-zalupa.ru/assets/og_preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      color-scheme: dark;
+      --bg-obsidian: #121213;
+      --bg-charcoal: #191817;
+      --surface-card: rgba(24, 23, 21, 0.9);
+      --gold-bright: #f2dfb1;
+      --gold-main: #d4b57c;
+      --gold-muted: #9e824f;
+      --gold-border: rgba(212, 181, 124, 0.44);
+      --gold-border-soft: rgba(212, 181, 124, 0.22);
+      --text-ivory: #f5efe4;
+      --text-muted: #b5ad9f;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Warm diagonal studio spotlight matching the cover graphic */
+    .studio-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 56% at 12% 4%, rgba(226, 189, 122, 0.18) 0%, rgba(212, 181, 124, 0.06) 40%, transparent 72%),
+        linear-gradient(128deg, rgba(235, 200, 134, 0.09) 0%, rgba(235, 200, 134, 0.03) 22%, transparent 48%),
+        radial-gradient(ellipse 52% 45% at 88% 92%, rgba(212, 181, 124, 0.08) 0%, transparent 65%),
+        linear-gradient(155deg, #1b1916 0%, #121213 48%, #0d0d0e 100%);
+    }
+
+    #bokehCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bokehCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 30; }
+
+    /* Focus visibility for keyboard navigation (WCAG 1.4.11) */
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    /* Art-Deco Double Frame echoing cover_post.jpg */
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(34px, env(safe-area-inset-bottom));
+    }
+
+    .art-deco-frame {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 38px 24px 32px;
+      border-radius: 24px;
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(180deg, rgba(22, 21, 19, 0.68) 0%, rgba(14, 14, 15, 0.86) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 30px 84px rgba(0, 0, 0, 0.68),
+        inset 0 0 64px rgba(212, 181, 124, 0.035);
+    }
+
+    .art-deco-frame::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 16px;
+      border: 1px solid var(--gold-border-soft);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold-main);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 24px; }
+    .corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 24px; }
+    .corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 24px; }
+    .corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 24px; }
+
+    /* Audio toggle */
+    .sound-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border-soft);
+      background: rgba(18, 18, 19, 0.72);
+      color: var(--gold-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, scale 0.15s ease, color 0.2s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sound-toggle:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-bright);
+      background: rgba(30, 27, 23, 0.88);
+    }
+    .sound-toggle:active {
+      scale: 0.94;
+    }
+    .sound-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 0 24px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 7.6vw, 46px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      color: var(--text-ivory);
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    .header-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 0;
+      max-width: 190px;
+      opacity: 0.65;
+    }
+    .header-divider::before,
+    .header-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+    .header-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-main);
+      flex-shrink: 0;
+    }
+
+    /* Spin Button strictly ABOVE the wheel */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 18px;
+    }
+
+    .spin-btn {
+      position: relative;
+      overflow: hidden;
+      min-width: 228px;
+      padding: 15px 38px;
+      border: 1px solid rgba(242, 223, 177, 0.78);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ebd5a0 0%, #c9a665 52%, #a88547 100%);
+      color: #14120f;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 181, 124, 0.24), inset 0 1px 0 rgba(255, 250, 236, 0.65);
+      transition: translate 0.16s ease, scale 0.16s ease, box-shadow 0.22s ease, filter 0.22s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .spin-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: skewX(-24deg);
+      animation: shimmer 3.6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0%, 60% { left: -60%; }
+      100% { left: 135%; }
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      translate: 0 -1px;
+      box-shadow: 0 14px 36px rgba(212, 181, 124, 0.36), inset 0 1px 0 rgba(255, 250, 236, 0.78);
+      filter: brightness(1.05);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      translate: 0 1px;
+      scale: 0.98;
+    }
+
+    .spin-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+      filter: saturate(0.75);
+    }
+    .spin-btn:disabled::after {
+      animation: none;
+    }
+
+    .spin-counter {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+      min-height: 15px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .spin-counter.visible {
+      opacity: 1;
+    }
+
+    /* Wheel Stage & Pointer */
+    .wheel-stage {
+      position: relative;
+      width: min(100%, 380px);
+      margin: 0 auto;
+      padding-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pointer-assembly {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pointer-badge {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #26231e 0%, #141311 100%);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-bright);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .pointer-needle {
+      width: 22px;
+      height: 24px;
+      margin-top: -1px;
+      transform-origin: 50% 0%;
+      transition: transform 0.065s ease-out;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .pointer-needle.tick {
+      transform: rotate(-20deg);
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow:
+        0 22px 58px rgba(0, 0, 0, 0.74),
+        0 0 46px rgba(212, 181, 124, 0.11);
+      transition: box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wheel-wrapper:hover:not(.is-spinning) {
+      box-shadow:
+        0 24px 62px rgba(0, 0, 0, 0.76),
+        0 0 54px rgba(212, 181, 124, 0.19);
+    }
+
+    .wheel-wrapper.is-spinning {
+      cursor: default;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    /* Result / Photographer Contact Card (intrinsic height transition + inert when hidden) */
+    .result-card {
+      block-size: 0;
+      margin-top: 0;
+      padding: 0 20px;
+      border-radius: 18px;
+      border: 0 solid var(--gold-border);
+      background: linear-gradient(180deg, rgba(31, 28, 23, 0.94) 0%, rgba(18, 17, 16, 0.98) 100%);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.985);
+      overflow: hidden;
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        block-size 0.5s ease,
+        margin-top 0.45s ease,
+        padding-block 0.45s ease,
+        visibility 0s linear 0.5s;
+    }
+
+    .result-card.visible {
+      block-size: auto;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      margin-top: 26px;
+      padding: 24px 20px 22px;
+      border-width: 1px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 0 36px rgba(212, 181, 124, 0.04);
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        block-size 0.5s ease,
+        margin-top 0.45s ease,
+        padding-block 0.45s ease,
+        visibility 0s linear 0s;
+    }
+
+    .result-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 6px;
+    }
+
+    .result-name {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 6.6vw, 38px);
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+      line-height: 1.08;
+      margin-bottom: 6px;
+      text-wrap: balance;
+    }
+
+    .result-handle {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gold-main);
+      margin-bottom: 10px;
+    }
+
+    .result-meta {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0 auto 18px;
+      max-width: 340px;
+      min-height: 20px;
+      text-wrap: pretty;
+    }
+
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 310px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #ebd5a0 0%, #c8a462 100%);
+      color: #14120f;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(212, 181, 124, 0.22);
+      transition: translate 0.16s ease, scale 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tg-btn:hover {
+      translate: 0 -1px;
+      filter: brightness(1.05);
+      box-shadow: 0 14px 28px rgba(212, 181, 124, 0.32);
+    }
+
+    .tg-btn:active {
+      translate: 0 1px;
+      scale: 0.985;
+    }
+
+    .tg-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .secondary-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .ghost-action {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-bottom: 1px dashed rgba(212, 181, 124, 0.35);
+      transition: color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ghost-action:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(181, 173, 159, 0.52);
+    }
+
+    @media (max-width: 420px) {
+      .art-deco-frame {
+        padding: 32px 16px 26px;
+      }
+      .header {
+        padding: 0 16px;
+      }
+      .spin-btn {
+        min-width: 204px;
+        padding: 14px 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-btn::after {
+        animation: none;
+      }
+      .result-card,
+      .spin-btn,
+      .tg-btn,
+      .pointer-needle,
+      .sound-toggle {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-bg"></div>
+  <canvas id="bokehCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <section class="art-deco-frame" aria-label="Сертификат на деловую фотосессию">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Выключить звук" aria-pressed="true" title="Звук">
+        <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <header class="header">
+        <span class="eyebrow">Подарочный сертификат</span>
+        <h1 class="title">Деловая фотосессия</h1>
+        <p class="subtitle">Испытай удачу и узнай, кто снимет твои лучшие кадры</p>
+        <div class="header-divider" aria-hidden="true"><span></span></div>
+      </header>
+
+      <!-- Кнопка строго НАД колесом -->
+      <div class="cta-wrap">
+        <button class="spin-btn" id="spinBtn" type="button">КРУТАНИ</button>
+        <div class="spin-counter" id="spinCounter" aria-live="polite"></div>
+      </div>
+
+      <!-- Колесо удачи со стрелкой ФОТОГРАФ -->
+      <div class="wheel-stage">
+        <div class="pointer-assembly">
+          <div class="pointer-badge">ФОТОГРАФ</div>
+          <svg class="pointer-needle" id="pointerNeedle" viewBox="0 0 24 26" aria-hidden="true">
+            <defs>
+              <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6e6bc" />
+                <stop offset="55%" stop-color="#d4b57c" />
+                <stop offset="100%" stop-color="#8d6d37" />
+              </linearGradient>
+            </defs>
+            <path d="M4.5 2.5 H19.5 Q21.5 2.5 20.5 4.5 L13.4 22.8 Q12 25.2 10.6 22.8 L3.5 4.5 Q2.5 2.5 4.5 2.5 Z" fill="url(#needleGrad)" stroke="#121213" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="wheel-wrapper" id="wheelTrigger" role="button" tabindex="0" aria-label="Крутануть колесо удачи">
+          <canvas id="wheelCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Карточка с результатом и контактом в Telegram (скрыта и inert до первого вращения) -->
+      <div class="result-card" id="resultCard" aria-live="polite" aria-hidden="true" inert>
+        <div class="result-label">Твой фотограф</div>
+        <div class="result-name" id="resultName"></div>
+        <div class="result-handle" id="resultHandle"></div>
+        <p class="result-meta" id="resultMeta"></p>
+
+        <a
+          class="tg-btn"
+          id="tgLink"
+          href="https://t.me/porvalalexander"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.944 4.667a1.5 1.5 0 0 0-1.6-.255L2.94 11.49a1.25 1.25 0 0 0 .08 2.34l4.46 1.49 1.72 5.38a1.15 1.15 0 0 0 1.91.47l2.53-2.55 4.49 3.31a1.45 1.45 0 0 0 2.28-.86l2.82-14.66a1.5 1.5 0 0 0-1.286-1.743ZM9.62 14.94l8.36-6.24-6.64 7.75-.35 2.75-1.37-4.26Z" />
+          </svg>
+          <span>Написать в Telegram</span>
+        </a>
+
+        <div class="secondary-actions">
+          <button class="ghost-action" id="copyPhoneBtn" type="button"></button>
+          <a class="ghost-action" id="downloadVcfLink" href="assets/contact.vcf" download="Александр_Порваль_Москва.vcf">Сохранить контакт (.vcf)</a>
+        </div>
+      </div>
+
+      <p class="footer-note">Business Portrait · Moscow</p>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       CONFIG — единая точка настройки
+       ========================================================================= */
+    const CONFIG = {
+      photographerLines: ['ПОРВАЛЬ', 'АЛЕКСАНДР'],
+      photographerFullName: 'ПОРВАЛЬ АЛЕКСАНДР',
+      telegramUrl: 'https://t.me/porvalalexander',
+      telegramHandle: '@porvalalexander',
+      phoneDisplay: '+7 968 077-80-95',
+      phoneRaw: '+79680778095',
+      city: 'Москва',
+      sectorsCount: 8,
+      spinDurationMs: 5200,
+      minFullTurns: 6,
+      maxFullTurns: 8,
+      repeatMessages: [
+        'Москва · Напиши Александру, чтобы выбрать дату и студию',
+        'Судьба настаивает — снова Порваль Александр',
+        'Кажется, у колеса нет других вариантов 😉',
+        'Все дороги ведут к идеальным деловым кадрам',
+        'Интрига держится, но результат неизменен ✨'
+      ],
+      allOpenedMessage: 'Все 8 секторов открыты — 8 из 8 Порваль Александр! Пора писать в Telegram ✨'
+    };
+
+    /* =========================================================================
+       STATE & PREFERENCES
+       ========================================================================= */
+    const N = CONFIG.sectorsCount;
+    const TWO_PI = Math.PI * 2;
+    const SLICE = TWO_PI / N;
+    const POINTER_ANGLE = 1.5 * Math.PI; // 12 часов (верх)
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+    const state = {
+      rotation: 0,
+      spinning: false,
+      spinCount: 0,
+      revealedSectors: new Set(),
+      activeSector: null,
+      soundEnabled: true,
+      audioCtx: null,
+      lastBokehWidth: 0
+    };
+
+    /* =========================================================================
+       DOM REFERENCES & CONFIG INIT
+       ========================================================================= */
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const ctx = wheelCanvas.getContext('2d');
+    const wheelTrigger = document.getElementById('wheelTrigger');
+    const pointerNeedle = document.getElementById('pointerNeedle');
+    const spinBtn = document.getElementById('spinBtn');
+    const spinCounter = document.getElementById('spinCounter');
+    const resultCard = document.getElementById('resultCard');
+    const resultName = document.getElementById('resultName');
+    const resultHandle = document.getElementById('resultHandle');
+    const resultMeta = document.getElementById('resultMeta');
+    const tgLink = document.getElementById('tgLink');
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIconOn = document.getElementById('soundIconOn');
+    const soundIconOff = document.getElementById('soundIconOff');
+
+    function initConfig() {
+      tgLink.href = CONFIG.telegramUrl;
+      copyPhoneBtn.textContent = `${CONFIG.phoneDisplay} · скопировать`;
+    }
+
+    /* =========================================================================
+       WEB AUDIO — мягкий механический щелчок и студийный аккорд
+       ========================================================================= */
+    function ensureAudio() {
+      if (!state.soundEnabled) return null;
+      if (!state.audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) state.audioCtx = new Ctx();
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(() => {});
+      }
+      return state.audioCtx;
+    }
+
+    function playTick(velocityRatio) {
+      const ctxAudio = ensureAudio();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.type = 'triangle';
+      const freq = 520 + Math.min(1, velocityRatio) * 320;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.032);
+
+      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    }
+
+    function playRevealChime() {
+      const ctxAudio = ensureAudio();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+      notes.forEach((freq, idx) => {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = 'sine';
+        const start = now + idx * 0.07;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.07, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.9);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(start);
+        osc.stop(start + 0.95);
+      });
+    }
+
+    /* =========================================================================
+       WHEEL RENDERER (Retina HiDPI)
+       ========================================================================= */
+    function resizeWheelCanvas() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      wheelCanvas.width = Math.round(rect.width * dpr);
+      wheelCanvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const size = rect.width;
+      if (!size) return;
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size / 2 - 4;
+      const rimWidth = Math.max(10, size * 0.034);
+      const wheelR = outerR - rimWidth;
+      const hubR = size * 0.115;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Outer brushed-gold bezel ring
+      const bezelGrad = ctx.createLinearGradient(0, 0, size, size);
+      bezelGrad.addColorStop(0, '#f3dfa9');
+      bezelGrad.addColorStop(0.35, '#a8874b');
+      bezelGrad.addColorStop(0.7, '#e2c588');
+      bezelGrad.addColorStop(1, '#7c6030');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, TWO_PI);
+      ctx.fillStyle = bezelGrad;
+      ctx.fill();
+
+      // Inner dark recess under bezel
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelR + 1.5, 0, TWO_PI);
+      ctx.fillStyle = '#0d0d0e';
+      ctx.fill();
+
+      // Draw 8 sectors
+      const maxLabelWidth = (wheelR - hubR) * 0.72;
+      for (let i = 0; i < N; i++) {
+        const startAngle = state.rotation + i * SLICE;
+        const endAngle = startAngle + SLICE;
+        const midAngle = startAngle + SLICE / 2;
+        const isRevealed = state.revealedSectors.has(i);
+        const isActive = state.activeSector === i;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, wheelR, startAngle, endAngle);
+        ctx.closePath();
+
+        if (isActive) {
+          const winGrad = ctx.createRadialGradient(cx, cy, wheelR * 0.14, cx, cy, wheelR);
+          winGrad.addColorStop(0, '#cda862');
+          winGrad.addColorStop(0.6, '#f0d89f');
+          winGrad.addColorStop(1, '#b8924d');
+          ctx.fillStyle = winGrad;
+        } else if (isRevealed) {
+          const revGrad = ctx.createRadialGradient(cx, cy, wheelR * 0.14, cx, cy, wheelR);
+          revGrad.addColorStop(0, '#2a241b');
+          revGrad.addColorStop(1, '#3d3323');
+          ctx.fillStyle = revGrad;
+        } else {
+          const darkGrad = ctx.createRadialGradient(cx, cy, wheelR * 0.12, cx, cy, wheelR);
+          if (i % 2 === 0) {
+            darkGrad.addColorStop(0, '#1f1e1d');
+            darkGrad.addColorStop(1, '#141415');
+          } else {
+            darkGrad.addColorStop(0, '#272420');
+            darkGrad.addColorStop(1, '#1b1917');
+          }
+          ctx.fillStyle = darkGrad;
+        }
+        ctx.fill();
+
+        // Gold divider lines
+        ctx.lineWidth = isActive ? 1.5 : 1;
+        ctx.strokeStyle = isActive ? '#fff4d4' : 'rgba(212, 181, 124, 0.36)';
+        ctx.stroke();
+
+        // Sector typography (radial alignment)
+        ctx.translate(cx, cy);
+        ctx.rotate(midAngle);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (isRevealed) {
+          ctx.fillStyle = isActive ? '#14110c' : '#f1dca7';
+          const fontSize = Math.max(9.5, size * 0.031);
+          ctx.font = `700 ${fontSize}px Montserrat, sans-serif`;
+          ctx.fillText(CONFIG.photographerLines[0], wheelR * 0.62, -fontSize * 0.66, maxLabelWidth);
+          ctx.fillText(CONFIG.photographerLines[1], wheelR * 0.62, fontSize * 0.68, maxLabelWidth);
+        } else {
+          // Closed secret slot: '?' + 'СЕКРЕТ'
+          const qSize = Math.max(20, size * 0.068);
+          ctx.font = `600 ${qSize}px "Cormorant Garamond", Georgia, serif`;
+          ctx.fillStyle = 'rgba(226, 198, 138, 0.88)';
+          ctx.fillText('?', wheelR * 0.72, 0);
+
+          const labelSize = Math.max(7.5, size * 0.021);
+          ctx.font = `500 ${labelSize}px Montserrat, sans-serif`;
+          ctx.fillStyle = 'rgba(181, 173, 159, 0.6)';
+          ctx.fillText('СЕКРЕТ', wheelR * 0.45, 0, maxLabelWidth * 0.75);
+        }
+        ctx.restore();
+      }
+
+      // Decorative inner dashed ring
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelR * 0.89, 0, TWO_PI);
+      ctx.setLineDash([2, 6]);
+      ctx.strokeStyle = 'rgba(212, 181, 124, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      // 8 brass pins on the bezel at sector boundaries
+      const pinRadius = Math.max(2.6, size * 0.0095);
+      const pinRingR = wheelR + rimWidth * 0.48;
+      for (let i = 0; i < N; i++) {
+        const angle = state.rotation + i * SLICE;
+        const px = cx + Math.cos(angle) * pinRingR;
+        const py = cy + Math.sin(angle) * pinRingR;
+        ctx.beginPath();
+        ctx.arc(px, py, pinRadius, 0, TWO_PI);
+        ctx.fillStyle = '#181613';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px - 0.5, py - 0.5, pinRadius * 0.62, 0, TWO_PI);
+        ctx.fillStyle = '#f6e7c1';
+        ctx.fill();
+      }
+
+      // Central studio lens medallion
+      const hubGrad = ctx.createRadialGradient(cx - hubR * 0.3, cy - hubR * 0.3, 2, cx, cy, hubR);
+      hubGrad.addColorStop(0, '#2e2a24');
+      hubGrad.addColorStop(0.75, '#151413');
+      hubGrad.addColorStop(1, '#0d0d0e');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, hubR, 0, TWO_PI);
+      ctx.fillStyle = hubGrad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#d4b57c';
+      ctx.stroke();
+
+      // Aperture accent circle inside hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, hubR * 0.62, 0, TWO_PI);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(212, 181, 124, 0.48)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, hubR * 0.22, 0, TWO_PI);
+      ctx.fillStyle = '#d4b57c';
+      ctx.fill();
+    }
+
+    /* =========================================================================
+       SPIN LOGIC (easeOutQuint + accurate pin ticks)
+       ========================================================================= */
+    function easeOutQuint(t) {
+      return 1 - Math.pow(1 - t, 5);
+    }
+
+    let needleTimeout = null;
+    function kickNeedle() {
+      if (prefersReducedMotion()) return;
+      pointerNeedle.classList.add('tick');
+      clearTimeout(needleTimeout);
+      needleTimeout = setTimeout(() => pointerNeedle.classList.remove('tick'), 75);
+    }
+
+    function pickTargetSector() {
+      const closed = [];
+      for (let i = 0; i < N; i++) {
+        if (!state.revealedSectors.has(i)) closed.push(i);
+      }
+      const pool = closed.length > 0 ? closed : Array.from({ length: N }, (_, i) => i);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function revealResult(landedIndex) {
+      state.spinning = false;
+      state.spinCount += 1;
+      state.revealedSectors.add(landedIndex);
+      state.activeSector = landedIndex;
+
+      wheelTrigger.classList.remove('is-spinning');
+      drawWheel();
+      playRevealChime();
+      if (!prefersReducedMotion()) {
+        launchConfetti();
+      }
+
+      // Populate & unlock result card for screen readers and keyboard focus
+      resultName.textContent = CONFIG.photographerFullName;
+      resultHandle.textContent = CONFIG.telegramHandle;
+      if (state.revealedSectors.size === N) {
+        resultMeta.textContent = CONFIG.allOpenedMessage;
+      } else {
+        const msgIndex = Math.min(state.spinCount - 1, CONFIG.repeatMessages.length - 1);
+        resultMeta.textContent = CONFIG.repeatMessages[msgIndex];
+      }
+
+      resultCard.inert = false;
+      resultCard.removeAttribute('aria-hidden');
+      resultCard.classList.add('visible');
+
+      spinCounter.textContent = `Открыто секторов: ${state.revealedSectors.size} из ${N}`;
+      spinCounter.classList.add('visible');
+
+      spinBtn.disabled = false;
+      spinBtn.textContent = state.revealedSectors.size === N ? 'КРУТАНУТЬ НА УДАЧУ' : 'КРУТАНУТЬ ЕЩЁ РАЗ';
+
+      if (state.spinCount === 1) {
+        setTimeout(() => {
+          resultCard.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'nearest'
+          });
+        }, 260);
+      }
+    }
+
+    function spinWheel() {
+      if (state.spinning) return;
+      ensureAudio();
+
+      state.spinning = true;
+      state.activeSector = null;
+      spinBtn.disabled = true;
+      spinBtn.textContent = 'КРУТИМ...';
+      wheelTrigger.classList.add('is-spinning');
+
+      const targetIndex = pickTargetSector();
+      const randomOffset = (Math.random() * 0.5 - 0.25) * SLICE;
+      const targetMod = ((POINTER_ANGLE - (targetIndex + 0.5) * SLICE - randomOffset) % TWO_PI + TWO_PI) % TWO_PI;
+      const currentMod = ((state.rotation % TWO_PI) + TWO_PI) % TWO_PI;
+      const delta = ((targetMod - currentMod) % TWO_PI + TWO_PI) % TWO_PI;
+
+      if (prefersReducedMotion()) {
+        state.rotation += delta;
+        const rel = ((POINTER_ANGLE - state.rotation) % TWO_PI + TWO_PI) % TWO_PI;
+        const landedIndex = Math.floor(rel / SLICE) % N;
+        revealResult(landedIndex);
+        return;
+      }
+
+      const extraTurns = CONFIG.minFullTurns + Math.floor(Math.random() * (CONFIG.maxFullTurns - CONFIG.minFullTurns + 1));
+      const startRot = state.rotation;
+      const totalDelta = extraTurns * TWO_PI + delta;
+      const duration = CONFIG.spinDurationMs;
+      const startTime = performance.now();
+
+      let lastPinStep = Math.floor((startRot - POINTER_ANGLE) / SLICE);
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuint(progress);
+        const prevRot = state.rotation;
+        state.rotation = startRot + totalDelta * eased;
+
+        const currentPinStep = Math.floor((state.rotation - POINTER_ANGLE) / SLICE);
+        if (currentPinStep !== lastPinStep) {
+          lastPinStep = currentPinStep;
+          const speedApprox = Math.abs(state.rotation - prevRot) * 6;
+          playTick(speedApprox);
+          kickNeedle();
+        }
+
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          const rel = ((POINTER_ANGLE - state.rotation) % TWO_PI + TWO_PI) % TWO_PI;
+          const landedIndex = Math.floor(rel / SLICE) % N;
+          revealResult(landedIndex);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    spinBtn.addEventListener('click', spinWheel);
+    wheelTrigger.addEventListener('click', spinWheel);
+    wheelTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        spinWheel();
+      }
+    });
+
+    /* =========================================================================
+       SOUND TOGGLE & COPY PHONE
+       ========================================================================= */
+    soundToggle.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      soundIconOn.style.display = state.soundEnabled ? 'block' : 'none';
+      soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
+      soundToggle.setAttribute('aria-pressed', String(state.soundEnabled));
+      soundToggle.setAttribute('aria-label', state.soundEnabled ? 'Выключить звук' : 'Включить звук');
+    });
+
+    let copyTimer = null;
+    copyPhoneBtn.addEventListener('click', async () => {
+      const original = `${CONFIG.phoneDisplay} · скопировать`;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(CONFIG.phoneRaw);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        const tmp = document.createElement('input');
+        tmp.value = CONFIG.phoneRaw;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        tmp.setSelectionRange(0, tmp.value.length);
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      copyPhoneBtn.textContent = 'Номер скопирован ✓';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyPhoneBtn.textContent = original;
+      }, 2200);
+    });
+
+    /* =========================================================================
+       AMBIENT GOLD BOKEH DUST
+       ========================================================================= */
+    const bokehCanvas = document.getElementById('bokehCanvas');
+    const bCtx = bokehCanvas.getContext('2d');
+    let bokehParticles = [];
+
+    function initBokeh(force = false) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      bokehCanvas.width = w;
+      bokehCanvas.height = h;
+      if (!force && Math.abs(w - state.lastBokehWidth) < 40 && bokehParticles.length > 0) {
+        return;
+      }
+      state.lastBokehWidth = w;
+      const count = Math.min(34, Math.floor((w * h) / 28000));
+      bokehParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.5,
+        vx: (Math.random() - 0.35) * 0.15,
+        vy: -0.08 - Math.random() * 0.18,
+        alpha: 0.08 + Math.random() * 0.24,
+        phase: Math.random() * TWO_PI
+      }));
+    }
+
+    function drawStaticBokeh() {
+      bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+      for (const p of bokehParticles) {
+        bCtx.beginPath();
+        bCtx.arc(p.x, p.y, p.r, 0, TWO_PI);
+        bCtx.fillStyle = `rgba(229, 198, 137, ${p.alpha.toFixed(3)})`;
+        bCtx.fill();
+      }
+    }
+
+    function animateBokeh(t) {
+      if (prefersReducedMotion()) {
+        drawStaticBokeh();
+        return;
+      }
+      bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+      for (const p of bokehParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = bokehCanvas.height + 10; p.x = Math.random() * bokehCanvas.width; }
+        if (p.x > bokehCanvas.width + 10) p.x = -10;
+        if (p.x < -10) p.x = bokehCanvas.width + 10;
+        const glow = p.alpha * (0.7 + 0.3 * Math.sin(t * 0.0014 + p.phase));
+        bCtx.beginPath();
+        bCtx.arc(p.x, p.y, p.r, 0, TWO_PI);
+        bCtx.fillStyle = `rgba(229, 198, 137, ${glow.toFixed(3)})`;
+        bCtx.fill();
+      }
+      requestAnimationFrame(animateBokeh);
+    }
+
+    /* =========================================================================
+       GOLD CONFETTI BURST ON REVEAL
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const palette = ['#f5e3b8', '#d4b57c', '#b68f4c', '#ffffff', '#e7cb8f'];
+      const originX = window.innerWidth / 2;
+      const originY = Math.min(window.innerHeight * 0.45, 380);
+
+      for (let i = 0; i < 88; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const speed = 4 + Math.random() * 9.5;
+        confettiPieces.push({
+          x: originX + (Math.random() - 0.5) * 80,
+          y: originY + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          w: 5 + Math.random() * 6,
+          h: 3 + Math.random() * 4,
+          rot: Math.random() * TWO_PI,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.life > 0.02 && p.y < confettiCanvas.height + 30);
+
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.19;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.life -= 0.0085;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      }
+
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    initConfig();
+
+    window.addEventListener('resize', () => {
+      resizeWheelCanvas();
+      initBokeh(false);
+      resizeConfetti();
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(resizeWheelCanvas);
+    }
+    resizeWheelCanvas();
+    initBokeh(true);
+    resizeConfetti();
+    requestAnimationFrame(animateBokeh);
+  </script>
+</body>
+</html>
